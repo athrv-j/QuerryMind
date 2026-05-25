@@ -1,0 +1,194 @@
+.container { display: flex; flex-direction: column; gap: 22px; }
+
+/* ── Headline ─────────────────────────────────────────────────────── */
+.headline {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(34,211,238,0.06));
+  border: 1px solid rgba(124,58,237,0.25);
+  border-radius: 14px;
+  animation: headlineIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  position: relative;
+  overflow: hidden;
+}
+
+.headline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(124,58,237,0.08), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+  border-radius: 14px;
+}
+
+@keyframes headlineIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.aiTag {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  border-radius: 7px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #fff;
+  margin-top: 1px;
+  box-shadow: 0 0 12px rgba(124,58,237,0.5);
+  animation: aiTagPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes aiTagPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(124,58,237,0.5); }
+  50%       { box-shadow: 0 0 20px rgba(34,211,238,0.6); }
+}
+
+.headline p { font-size: 0.95rem; font-weight: 600; color: #e2e8f0; line-height: 1.6; position: relative; }
+
+/* ── Section ─────────────────────────────────────────────────────── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: sectionIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.section:nth-child(2) { animation-delay: 0.05s; }
+.section:nth-child(3) { animation-delay: 0.1s; }
+.section:nth-child(4) { animation-delay: 0.15s; }
+.section:nth-child(5) { animation-delay: 0.2s; }
+
+@keyframes sectionIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sectionHeaderRow { display: flex; align-items: center; justify-content: space-between; }
+.text { font-size: 0.875rem; color: #94a3b8; line-height: 1.75; }
+
+/* ── Bottlenecks ─────────────────────────────────────────────────── */
+.bottlenecks { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.bottleneck {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  padding: 10px 14px;
+  background: rgba(248,113,113,0.05);
+  border-radius: 10px;
+  border-left: 3px solid #f87171;
+  transition: all 0.2s ease;
+  cursor: default;
+  animation: bottleneckIn 0.4s ease both;
+}
+
+.bottleneck:nth-child(1) { animation-delay: 0.0s; }
+.bottleneck:nth-child(2) { animation-delay: 0.06s; }
+.bottleneck:nth-child(3) { animation-delay: 0.12s; }
+.bottleneck:nth-child(4) { animation-delay: 0.18s; }
+
+@keyframes bottleneckIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.bottleneck:hover {
+  background: rgba(248,113,113,0.1);
+  border-left-color: #fca5a5;
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(248,113,113,0.1);
+}
+
+.bottleneck::before { content: '→'; color: #f87171; font-weight: 900; flex-shrink: 0; font-size: 0.9rem; }
+
+/* ── Index Cards ─────────────────────────────────────────────────── */
+.indexList { display: flex; flex-direction: column; gap: 10px; }
+.indexCard {
+  padding: 14px;
+  background: rgba(34,211,238,0.04);
+  border: 1px solid rgba(34,211,238,0.12);
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  animation: sectionIn 0.4s ease both;
+}
+.indexCard:hover {
+  background: rgba(34,211,238,0.08);
+  border-color: rgba(34,211,238,0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(34,211,238,0.08);
+}
+.indexHeader { display: flex; align-items: center; justify-content: space-between; }
+.indexNum {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #22d3ee;
+  letter-spacing: 0.1em;
+  font-family: 'JetBrains Mono', monospace;
+  text-shadow: 0 0 10px rgba(34,211,238,0.5);
+}
+.indexReason { font-size: 0.8rem; color: #64748b; margin-top: 10px; line-height: 1.6; }
+
+/* ── Prediction ──────────────────────────────────────────────────── */
+.prediction {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: rgba(251,191,36,0.05);
+  border: 1px solid rgba(251,191,36,0.18);
+  border-radius: 12px;
+  animation: sectionIn 0.5s ease 0.2s both;
+  transition: all 0.25s ease;
+}
+.prediction:hover {
+  background: rgba(251,191,36,0.09);
+  border-color: rgba(251,191,36,0.3);
+  box-shadow: 0 0 24px rgba(251,191,36,0.08);
+}
+.predIcon { font-size: 1.4rem; flex-shrink: 0; animation: floatIcon 3s ease-in-out infinite; }
+@keyframes floatIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.predTitle { font-size: 0.75rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.predText { font-size: 0.875rem; color: #94a3b8; line-height: 1.6; }
+
+/* ── Beginner Tip ─────────────────────────────────────────────────── */
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: rgba(124,58,237,0.05);
+  border: 1px solid rgba(124,58,237,0.15);
+  border-radius: 12px;
+  font-size: 0.875rem;
+  color: #94a3b8;
+  line-height: 1.65;
+  animation: sectionIn 0.5s ease 0.25s both;
+  transition: all 0.25s ease;
+}
+.tip:hover {
+  background: rgba(124,58,237,0.09);
+  border-color: rgba(124,58,237,0.25);
+}
+.tipIcon { font-size: 1.3rem; flex-shrink: 0; animation: floatIcon 4s ease-in-out infinite reverse; }
+.tipLabel { font-weight: 700; color: #a78bfa; }

@@ -1,0 +1,63 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.ring {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+.ringCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+.scoreNum {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.scoreOf {
+  font-size: 0.7rem;
+  color: #475569;
+  font-weight: 600;
+}
+.scoreLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+.metrics {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.metric { display: flex; flex-direction: column; gap: 6px; }
+.metricHeader { display: flex; justify-content: space-between; align-items: center; }
+.metricLabel { font-size: 0.78rem; color: #94a3b8; }
+.metricValue { font-size: 0.78rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.metricBar {
+  height: 5px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.metricFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+.metricDimmed {
+  opacity: 0.45;
+}

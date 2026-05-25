@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+sqlparse
+groq
+python-dotenv
+faker
+python-multipart
